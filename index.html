@@ -23,7 +23,7 @@
     .nav-cta { border-radius:999px; padding:11px 18px; background:var(--gold); color:var(--deep); border:1px solid #efc900 }
     .hero { background:#f8fbff; overflow:hidden; border-bottom:7px solid var(--gold); position:relative }
     .hero::before { content:""; position:absolute; inset:0; background:url("schoolyard-background.png") center 48% / cover no-repeat; opacity:1; pointer-events:none }
-    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.82) 42%,rgba(255,255,255,.35) 72%,rgba(255,255,255,.08) 100%); pointer-events:none }
+    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.91) 35%,rgba(255,255,255,.76) 63%,rgba(255,255,255,.42) 100%),linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(9,39,121,.035) 100%); pointer-events:none }
     .hero-inner { max-width:1160px; min-height:485px; margin:auto; padding:64px 24px; display:grid; grid-template-columns:1fr .92fr; align-items:center; gap:50px; position:relative; z-index:1 }
     .eyebrow { color:var(--deep); text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:800 }
     h1 { font-family:Georgia,serif; font-size:clamp(40px,5.2vw,65px); line-height:1.04; letter-spacing:-.04em; margin:17px 0 20px; color:var(--deep); max-width:600px }
@@ -79,7 +79,7 @@
     footer a { text-decoration:underline; text-underline-offset:3px }
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } .hero-inner { grid-template-columns:1fr; gap:28px; padding-top:48px } .hero-art { min-height:260px } }
     @media(max-width:850px) { .branch-cards { grid-template-columns:repeat(2,1fr) } }
-    @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .hero-inner { padding:42px 20px 58px } .hero p { font-size:16px } .quick { grid-template-columns:1fr; margin-top:-28px; padding:0 20px } main section,.branches-inner { padding:58px 20px } .cards { grid-template-columns:1fr } .branch-cards { grid-template-columns:1fr } h2 { font-size:35px } .fees { grid-template-columns:1fr; padding:27px } .career { display:block; padding:30px } .career .button { margin-top:22px } }
+    @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .hero::after { background:linear-gradient(180deg,rgba(255,255,255,.91) 0%,rgba(255,255,255,.86) 38%,rgba(255,255,255,.74) 63%,rgba(255,255,255,.46) 100%),linear-gradient(90deg,rgba(255,255,255,.25),rgba(214,232,255,.12)) } .hero-inner { padding:42px 20px 58px } .hero p { font-size:16px } .quick { grid-template-columns:1fr; margin-top:-28px; padding:0 20px } main section,.branches-inner { padding:58px 20px } .cards { grid-template-columns:1fr } .branch-cards { grid-template-columns:1fr } h2 { font-size:35px } .fees { grid-template-columns:1fr; padding:27px } .career { display:block; padding:30px } .career .button { margin-top:22px } }
   </style>
 </head>
 <body>
