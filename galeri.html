@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri Gen-Q — Little Caliphs Gen-Q</title>
+  <style>
+    :root { --ink:#101f63; --green:#12388e; --deep:#092779; --gold:#ffdc00; --muted:#52618c }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif }
+    a { color:inherit; text-decoration:none }
+    .topline { background:var(--deep); color:#fff; text-align:right; padding:8px max(5vw,24px); font-size:13px }
+    header { position:sticky; top:0; z-index:2; background:rgba(255,255,255,.97); border-bottom:1px solid #edf0e8 }
+    .nav { max-width:1160px; margin:auto; padding:17px 24px; display:flex; align-items:center; gap:32px }
+    .brand { display:block; height:48px; min-width:235px; position:relative }
+    .brand-logos { position:absolute; left:0; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px; height:76px }
+    .brand-logos img { display:block; object-fit:contain }
+    .brand-logos .genq { width:74px; height:74px }
+    .brand-logos .lc { width:96px; height:64px }
+    nav { display:flex; align-items:center; justify-content:flex-end; gap:24px; width:100%; font-size:14px; font-weight:600 }
+    nav a:hover,nav a[aria-current="page"] { color:var(--green) }
+    .nav-cta { border-radius:999px; padding:11px 18px; background:var(--gold); color:var(--deep); border:1px solid #efc900 }
+    .page-intro { padding:58px 24px 34px; text-align:center; background:linear-gradient(180deg,#f2f7ff,#fff) }
+    .eyebrow { color:var(--deep); text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:800 }
+    h1 { font:clamp(42px,5vw,60px)/1.08 Georgia,serif; letter-spacing:-.04em; color:var(--deep); margin:10px 0 12px }
+    .page-intro p { max-width:650px; margin:0 auto; color:var(--muted) }
+    .gallery-section { padding:22px 24px 84px; background:#f2f7ff; overflow:hidden }
+    .gallery-carousel { width:100vw; position:relative; left:50%; transform:translateX(-50%) }
+    .gallery-track { display:flex; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-y }
+    .gallery-track::-webkit-scrollbar { display:none }
+    .gallery-slide { flex:0 0 100%; min-width:0; margin:0; scroll-snap-align:start; overflow:hidden; background:#e8effb }
+    .gallery-slide img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#e8effb }
+    .gallery-controls { position:absolute; inset:50% 20px auto; transform:translateY(-50%); display:flex; justify-content:space-between; align-items:center; margin:0; pointer-events:none }
+    .gallery-control { width:50px; height:50px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.84); border-radius:50%; background:rgba(255,255,255,.9); color:var(--deep); font-size:25px; font-weight:700; line-height:1; cursor:pointer; box-shadow:0 8px 24px rgba(9,39,121,.22); backdrop-filter:blur(8px); pointer-events:auto; transition:transform .18s ease,background .18s ease }
+    .gallery-control:hover:not(:disabled) { transform:translateY(-2px); background:#fff8ce }
+    .gallery-control:focus-visible { outline:3px solid #6da6ff; outline-offset:3px }
+    .gallery-control:disabled { opacity:.4; cursor:not-allowed }
+    .gallery-count { position:absolute; top:calc(100% + 18px); left:50%; transform:translateX(-50%); min-width:58px; padding:6px 12px; border:1px solid #dbe5f8; border-radius:999px; background:#fff; color:var(--muted); text-align:center; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 4px 14px rgba(9,39,121,.07) }
+    .back-link { display:block; width:max-content; margin:42px auto 0; color:var(--deep); font-weight:700 }
+    footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
+    .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
+    footer small { color:#c6d5c8 }
+    @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } }
+    @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .page-intro { padding:40px 18px 26px } .gallery-section { padding:12px 20px 74px } .gallery-slide img { aspect-ratio:3/2 } .gallery-controls { inset:50% 12px auto } .gallery-control { width:42px; height:42px; font-size:22px } h1 { font-size:40px } .foot { display:block } .foot > * + * { margin-top:12px } }
+    @media(prefers-reduced-motion:reduce) { .gallery-track,.gallery-control { scroll-behavior:auto; transition:none } }
+  </style>
+</head>
+<body>
+  <div class="topline"><a href="staff.html">Ruang Staf &nbsp;↗</a></div>
+  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html" aria-current="page">Galeri</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav></div></header>
+  <section class="page-intro"><span class="eyebrow">Momen kecil, kenangan besar</span><h1>Galeri Gen-Q</h1><p>Lihat aktiviti dan pengalaman anak-anak bersama Little Caliphs Gen-Q.</p></section>
+  <main class="gallery-section"><div class="gallery-carousel" role="region" aria-label="Galeri aktiviti Gen-Q"><div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Gambar galeri. Leret atau gunakan anak panah untuk melihat gambar seterusnya.">
+    <figure class="gallery-slide"><img src="gallery/IMG_3349.jpg" alt="Murid membuat persembahan di pentas semasa aktiviti sekolah" fetchpriority="high"></figure>
+    <figure class="gallery-slide"><img src="gallery/IMG_3446.jpg" alt="Murid Little Caliphs meraikan hari graduasi" loading="lazy"></figure>
+    <figure class="gallery-slide"><img src="gallery/IMG_3447.jpg" alt="Murid membuat persembahan di hadapan keluarga" loading="lazy"></figure>
+    <figure class="gallery-slide"><img src="gallery/IMG_3543.jpg" alt="Anak-anak dan guru semasa lawatan ke Planetarium" loading="lazy"></figure>
+    <figure class="gallery-slide"><img src="gallery/IMG_3597.jpg" alt="Anak-anak dan guru semasa aktiviti lawatan ke Domino’s" loading="lazy"></figure>
+  </div><div class="gallery-controls"><button class="gallery-control" type="button" data-gallery-prev aria-label="Gambar sebelumnya" disabled>‹</button><span class="gallery-count" aria-live="polite">1 / 5</span><button class="gallery-control" type="button" data-gallery-next aria-label="Gambar seterusnya">›</button></div></div><a class="back-link" href="index.html#utama">← Kembali ke halaman utama</a></main>
+  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Telefon dan emel rasmi akan diletakkan di sini.</small></div><div id="ruang-staf"><a href="staff.html">Ruang staf ↗</a><br><small>Rujukan dalaman teacher</small></div><small>© Little Caliphs Gen-Q · Draf reka bentuk</small></div></footer>
+  <script>
+    (() => {
+      const track = document.querySelector("#gallery-track");
+      const slides = [...track.querySelectorAll(".gallery-slide")];
+      const previous = document.querySelector("[data-gallery-prev]");
+      const next = document.querySelector("[data-gallery-next]");
+      const count = document.querySelector(".gallery-count");
+      let active = 0;
+      const update = () => {
+        previous.disabled = active === 0;
+        next.disabled = active === slides.length - 1;
+        count.textContent = `${active + 1} / ${slides.length}`;
+      };
+      const show = (index) => {
+        active = Math.max(0, Math.min(index, slides.length - 1));
+        const trackBounds = track.getBoundingClientRect();
+        const slideBounds = slides[active].getBoundingClientRect();
+        track.scrollTo({ left:track.scrollLeft + slideBounds.left - trackBounds.left, behavior:"smooth" });
+        update();
+      };
+      previous.addEventListener("click", () => show(active - 1));
+      next.addEventListener("click", () => show(active + 1));
+      track.addEventListener("scroll", () => {
+        const trackLeft = track.getBoundingClientRect().left;
+        active = slides.reduce((closest, slide, index) => Math.abs(slide.getBoundingClientRect().left - trackLeft) < Math.abs(slides[closest].getBoundingClientRect().left - trackLeft) ? index : closest, 0);
+        update();
+      }, { passive:true });
+    })();
+  </script>
+</body>
+</html>
