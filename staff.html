@@ -37,13 +37,8 @@
     .staff-card { display:flex; flex-direction:column; align-items:flex-start; min-height:0; padding:14px 18px 18px; border:1px solid var(--line); border-radius:19px; background:#fff; box-shadow:0 10px 25px rgba(9,39,121,.055); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease }
     .staff-card:hover { transform:translateY(-3px); border-color:#b8c9ec; box-shadow:0 16px 32px rgba(9,39,121,.1) }
     .staff-card:focus-visible { outline:3px solid #6da6ff; outline-offset:3px }
-    .staff-card-art { width:100%; height:165px; flex:none; display:block; border-radius:13px; background-image:url('staff-cards-preview.png'); background-size:300% 200%; background-repeat:no-repeat; background-color:#f7faff }
-    .staff-card-art--memo { background-position:0 0 }
-    .staff-card-art--sop { background-position:50% 0 }
-    .staff-card-art--policy { background-position:100% 0 }
-    .staff-card-art--teacher { background-position:0 100% }
-    .staff-card-art--schedule { background-position:50% 100% }
-    .staff-card-art--calendar { background-position:100% 100% }
+    .staff-card-art { width:100%; height:165px; flex:none; display:block; border-radius:13px; object-fit:cover; object-position:center }
+    .staff-card-art--teacher { object-position:center 32% }
     .staff-card h3 { margin:13px 0 5px; font-size:18px; line-height:1.25 }
     .staff-card p { margin:0; color:var(--muted); font-size:14px }
     footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
@@ -56,16 +51,16 @@
 </head>
 <body>
   <div class="topline"><a href="index.html#utama">← Kembali ke laman utama</a></div>
-  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#program">Program</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav></div></header>
+  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#program">Program</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav></div></header>
   <section class="staff-hero"><div class="staff-hero-inner"><div class="staff-hero-copy"><span class="eyebrow">Portal rujukan teacher</span><h1>Ruang Staf Gen-Q</h1><p>Tempat rujukan untuk memo, panduan kerja, jadual kelas dan takwim Little Caliphs Gen-Q.</p></div></div></section>
   <main class="staff-main"><div class="staff-content"><section aria-labelledby="directory-title"><div class="section-head"><span class="eyebrow">Rujukan dalaman</span><h2 id="directory-title">Pilih bahagian</h2><p>Semua maklumat penting teacher disusun mengikut kategori.</p></div>
     <div class="staff-directory">
-      <a class="staff-card" href="staff-dokumen.html?bahagian=memo-hr"><span class="staff-card-art staff-card-art--memo" aria-hidden="true"></span><h3>Memo HR</h3><p>Hebahan dan memo rasmi daripada pihak HR.</p></a>
-      <a class="staff-card" href="staff-dokumen.html?bahagian=sop-tadika"><span class="staff-card-art staff-card-art--sop" aria-hidden="true"></span><h3>SOP tadika</h3><p>Prosedur operasi dan panduan kerja tadika.</p></a>
-      <a class="staff-card" href="staff-dokumen.html?bahagian=polisi-syarikat"><span class="staff-card-art staff-card-art--policy" aria-hidden="true"></span><h3>Polisi syarikat</h3><p>Rujukan polisi dan ketetapan syarikat.</p></a>
-      <a class="staff-card" href="staff-dokumen.html?bahagian=teacher-baharu"><span class="staff-card-art staff-card-art--teacher" aria-hidden="true"></span><h3>Maklumat teacher baharu</h3><p>Panduan asas untuk teacher yang baru menyertai pasukan.</p></a>
-      <a class="staff-card" href="staff-dokumen.html?bahagian=jadual-kelas"><span class="staff-card-art staff-card-art--schedule" aria-hidden="true"></span><h3>Jadual kelas</h3><p>Rujukan jadual kelas dan aktiviti pengajaran.</p></a>
-      <a class="staff-card" href="staff-dokumen.html?bahagian=takwim"><span class="staff-card-art staff-card-art--calendar" aria-hidden="true"></span><h3>Takwim tadika &amp; teacher</h3><p>Tarikh penting dalam takwim tadika serta teacher.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=memo-hr"><img class="staff-card-art" src="staff-cards/memo-hr.png" alt="Kertas memo di atas papan klip"><h3>Memo HR</h3><p>Hebahan dan memo rasmi daripada pihak HR.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=sop-tadika"><img class="staff-card-art" src="staff-cards/sop-tadika.png" alt="Buku panduan operasi dengan senarai semak"><h3>SOP tadika</h3><p>Prosedur operasi dan panduan kerja tadika.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=polisi-syarikat"><img class="staff-card-art" src="staff-cards/polisi-syarikat.png" alt="Dokumen polisi dengan simbol perisai"><h3>Polisi syarikat</h3><p>Rujukan polisi dan ketetapan syarikat.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=teacher-baharu"><img class="staff-card-art staff-card-art--teacher" src="staff-cards/teacher-baharu.png" alt="Guru Muslimah memegang fail di dalam kelas"><h3>Maklumat teacher baharu</h3><p>Panduan asas untuk teacher yang baru menyertai pasukan.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=jadual-kelas"><img class="staff-card-art" src="staff-cards/jadual-kelas.png" alt="Papan jadual kelas dan jam"><h3>Jadual kelas</h3><p>Rujukan jadual kelas dan aktiviti pengajaran.</p></a>
+      <a class="staff-card" href="staff-dokumen.html?bahagian=takwim"><img class="staff-card-art" src="staff-cards/takwim.png" alt="Kalendar dengan beberapa tarikh penting"><h3>Takwim tadika &amp; teacher</h3><p>Tarikh penting dalam takwim tadika serta teacher.</p></a>
     </div>
   </section>
   </div></main>

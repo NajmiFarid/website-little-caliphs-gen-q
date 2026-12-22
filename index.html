@@ -99,6 +99,7 @@
     .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap }
     footer small { color:#c6d5c8 }
     footer a { text-decoration:underline; text-underline-offset:3px }
+    .foot-links { width:auto; justify-content:flex-start; gap:16px; font-size:14px; font-weight:500; flex-wrap:wrap }
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } .hero-inner { padding:48px 20px } }
     @media(max-width:850px) { .branch-cards { grid-template-columns:repeat(2,1fr) } }
     @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .hero { min-height:570px } .hero-inner { min-height:570px; padding:38px 16px 70px } .hero-copy { padding:28px 20px; border-radius:22px } .hero h1 { font-size:clamp(38px,10vw,54px) } .hero p { font-size:16px } .intro-skip { right:16px; bottom:16px } .quick { grid-template-columns:1fr; margin-top:-28px; padding:0 20px } main section,.branches-inner { padding:58px 20px } .cards { grid-template-columns:1fr } .branch-cards { grid-template-columns:1fr } h2 { font-size:35px } .fees { grid-template-columns:1fr; padding:27px } .career { min-height:0; display:block; padding:0; background:#fff } .career-photo { position:relative; inset:auto; display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:contain; object-position:center; border-radius:20px 20px 0 0 } .career-copy { width:100%; padding:22px 24px 26px; text-shadow:none; border-top:1px solid #eef2fa } .career .button { margin-top:22px } }
@@ -112,7 +113,7 @@
     <div class="nav">
       <a class="brand" href="#utama" aria-label="Little Caliphs dan Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a>
       <nav aria-label="Menu utama">
-        <a href="#utama">Utama</a><a href="#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="#hubungi">Hubungi kami</a>
+        <a href="#utama">Utama</a><a href="#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="#cawangan">Hubungi kami</a>
       </nav>
     </div>
   </header>
@@ -155,7 +156,7 @@
     <section id="pendaftaran"><div class="section-head"><span class="eyebrow">Langkah seterusnya</span><h2>Mulakan perjalanan anak anda</h2><p>Pilih cawangan yang sesuai dan hubungi Principal jika berminat untuk mendaftar. Maklumat yuran akan diberikan oleh Principal cawangan.</p><div class="actions" style="justify-content:center;margin-top:22px"><a class="button" href="#cawangan">Pilih cawangan &amp; WhatsApp&nbsp; →</a></div></div></section>
     <section id="kerjaya" style="padding-top:0"><div class="career"><img class="career-photo" src="career-teacher.png" alt="Guru Muslimah tersenyum di dalam kelas" loading="lazy"><div class="career-copy"><span class="eyebrow">Kerjaya</span><h2>Bina masa depan bersama kami</h2><p>Lihat kekosongan jawatan dan cara memohon.</p><a class="button" href="kerjaya.html">Lihat peluang kerja&nbsp; →</a></div></div></section>
   </main>
-  <footer id="hubungi"><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Telefon dan emel rasmi akan diletakkan di sini.</small></div><div id="ruang-staf"><a href="staff.html">Ruang staf ↗</a><br><small>Rujukan dalaman teacher</small></div><small>© Little Caliphs Gen-Q · Draf reka bentuk</small></div></footer>
+  <footer id="hubungi"><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><nav class="foot-links" aria-label="Pautan laman"><a href="#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a href="staff.html">Ruang staf</a></nav><small>© Little Caliphs Gen-Q</small></div></footer>
   <script>
     (() => {
       const hero = document.querySelector(".hero");

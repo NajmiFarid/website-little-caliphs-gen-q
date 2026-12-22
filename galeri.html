@@ -40,6 +40,7 @@
     footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
     .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
     footer small { color:#c6d5c8 }
+    .foot-links { width:auto; display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:500 }
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } }
     @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .page-intro { padding:40px 18px 26px } .gallery-section { padding:12px 20px 74px } .gallery-slide img { aspect-ratio:3/2 } .gallery-controls { inset:50% 12px auto } .gallery-control { width:42px; height:42px; font-size:22px } h1 { font-size:40px } .foot { display:block } .foot > * + * { margin-top:12px } }
     @media(prefers-reduced-motion:reduce) { .gallery-track,.gallery-control { scroll-behavior:auto; transition:none } }
@@ -47,7 +48,7 @@
 </head>
 <body>
   <div class="topline"><a href="staff.html">Ruang Staf &nbsp;↗</a></div>
-  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html" aria-current="page">Galeri</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav></div></header>
+  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html" aria-current="page">Galeri</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav></div></header>
   <section class="page-intro"><span class="eyebrow">Momen kecil, kenangan besar</span><h1>Galeri Gen-Q</h1><p>Lihat aktiviti dan pengalaman anak-anak bersama Little Caliphs Gen-Q.</p></section>
   <main class="gallery-section"><div class="gallery-carousel" role="region" aria-label="Galeri aktiviti Gen-Q"><div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Gambar galeri. Leret atau gunakan anak panah untuk melihat gambar seterusnya.">
     <figure class="gallery-slide"><img src="gallery/IMG_3349.jpg" alt="Murid membuat persembahan di pentas semasa aktiviti sekolah" fetchpriority="high"></figure>
@@ -56,7 +57,7 @@
     <figure class="gallery-slide"><img src="gallery/IMG_3543.jpg" alt="Anak-anak dan guru semasa lawatan ke Planetarium" loading="lazy"></figure>
     <figure class="gallery-slide"><img src="gallery/IMG_3597.jpg" alt="Anak-anak dan guru semasa aktiviti lawatan ke Domino’s" loading="lazy"></figure>
   </div><div class="gallery-controls"><button class="gallery-control" type="button" data-gallery-prev aria-label="Gambar sebelumnya" disabled>‹</button><span class="gallery-count" aria-live="polite">1 / 5</span><button class="gallery-control" type="button" data-gallery-next aria-label="Gambar seterusnya">›</button></div></div><a class="back-link" href="index.html#utama">← Kembali ke halaman utama</a></main>
-  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Telefon dan emel rasmi akan diletakkan di sini.</small></div><div id="ruang-staf"><a href="staff.html">Ruang staf ↗</a><br><small>Rujukan dalaman teacher</small></div><small>© Little Caliphs Gen-Q · Draf reka bentuk</small></div></footer>
+  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><nav class="foot-links" aria-label="Pautan laman"><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a href="staff.html">Ruang staf</a></nav><small>© Little Caliphs Gen-Q</small></div></footer>
   <script>
     (() => {
       const track = document.querySelector("#gallery-track");

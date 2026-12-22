@@ -55,6 +55,7 @@
     footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
     .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
     footer small { color:#c6d5c8 }
+    .foot-links { width:auto; display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:500 }
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } }
     @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .page-intro { padding:35px 18px 8px } main { padding:24px 16px 56px } .poster-frame { padding:6px; border-radius:17px } .poster-frame img { border-radius:11px } .branches { margin-top:50px } .section-head { margin-bottom:22px } h2 { font-size:35px } .branch-cards { grid-template-columns:1fr } .back-link { margin-top:30px } .foot { display:block } .foot > * + * { margin-top:12px } }
     @media(prefers-reduced-motion:reduce) { .motion-ready [data-reveal] { opacity:1; transform:none; transition:none; will-change:auto } }
@@ -62,7 +63,7 @@
 </head>
 <body>
   <div class="topline"><a href="staff.html">Ruang Staf &nbsp;↗</a></div>
-  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html" aria-current="page">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav></div></header>
+  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html" aria-current="page">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav></div></header>
   <section class="page-intro"><span class="eyebrow">Panduan untuk ibu bapa</span><h1>Mulakan pendaftaran</h1><p>Ikuti langkah mudah ini, kemudian pilih cawangan yang paling sesuai dan hubungi Principal melalui WhatsApp.</p></section>
   <main><div class="content"><div class="poster-frame"><img src="poster-cara-mendaftar.png" alt="Cara mendaftar: pilih cawangan, semak lokasi di Google Maps dan hubungi Principal melalui WhatsApp. Cawangan tersedia: LC Senawang, LC Tampin, LC Bahau dan LC Jelebu." fetchpriority="high"></div>
     <section class="branches" aria-labelledby="branch-title"><div class="section-head"><span class="eyebrow">Pilih lokasi pilihan anda</span><h2 id="branch-title">Cawangan kami</h2><p>Semak alamat dan lokasi, kemudian tekan ikon WhatsApp untuk memulakan pertanyaan pendaftaran.</p></div>
@@ -75,7 +76,7 @@
     </section>
     <a class="back-link" href="index.html#utama">← Kembali ke laman utama</a>
   </div></main>
-  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Alamat dan maklumat rasmi cawangan di atas.</small></div><small>© Little Caliphs Gen-Q</small></div></footer>
+  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><nav class="foot-links" aria-label="Pautan laman"><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a href="staff.html">Ruang staf</a></nav><small>© Little Caliphs Gen-Q</small></div></footer>
   <script>
     (() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;

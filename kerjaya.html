@@ -35,11 +35,7 @@
     h2 { font:42px/1.12 Georgia,serif; color:var(--deep); letter-spacing:-.025em; margin:10px 0 12px }
     .section-head p { color:var(--muted); margin:0 }
     .poster-card { padding:20px; border:1px solid #dbe5f8; border-radius:24px; background:#fff; box-shadow:0 16px 40px rgba(9,39,121,.1) }
-    .poster-placeholder { min-height:300px; padding:35px; display:grid; place-items:center; text-align:center; border:2px dashed #c8d7f2; border-radius:16px; background:linear-gradient(135deg,#f7faff,#fffdf4) }
-    .placeholder-icon { width:64px; height:64px; margin:0 auto 16px; display:grid; place-items:center; border-radius:20px; background:#e8f0ff; color:var(--deep) }
-    .placeholder-icon svg { width:34px; height:34px }
-    .poster-placeholder h3 { margin:0 0 7px; color:var(--deep); font-size:20px }
-    .poster-placeholder p { max-width:440px; margin:0; color:var(--muted); font-size:14px }
+    .vacancy-poster { display:block; width:100%; height:auto; border-radius:16px }
     .apply { margin-top:28px; text-align:center }
     .apply .button { min-height:50px; padding:13px 24px; color:var(--deep); background:var(--gold); box-shadow:0 8px 20px rgba(9,39,121,.12); transition:transform .18s ease,box-shadow .18s ease }
     .apply .button:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(9,39,121,.16) }
@@ -52,6 +48,7 @@
     footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
     .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
     footer small { color:#c6d5c8 }
+    .foot-links { width:auto; display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:500 }
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } .career-hero { min-height:320px } .career-hero-inner { padding:44px 24px } }
     @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .career-hero { min-height:300px; align-items:flex-end } .career-hero img { object-position:27% center } .career-hero::after { background:linear-gradient(180deg,rgba(255,255,255,.02) 0%,rgba(255,255,255,.18) 32%,rgba(255,255,255,.96) 68%,#fff 100%) } .career-hero-inner { padding:170px 20px 24px } .career-hero-copy { width:100% } h1 { font-size:40px } .career-hero-copy p { font-size:15px } main { padding:52px 16px 60px } .section-head { margin-bottom:22px } h2 { font-size:35px } .poster-card { padding:8px; border-radius:18px } .poster-placeholder { min-height:240px; padding:22px 16px; border-radius:12px } .foot { display:block } .foot > * + * { margin-top:12px } }
     @media(prefers-reduced-motion:reduce) { .motion-ready [data-reveal] { opacity:1; transform:none; transition:none; will-change:auto } }
@@ -62,17 +59,17 @@
   <header>
     <div class="nav">
       <a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a>
-      <nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="index.html#cawangan">Pendaftaran</a><a href="kerjaya.html" aria-current="page">Kerjaya</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav>
+      <nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="index.html#cawangan">Pendaftaran</a><a href="kerjaya.html" aria-current="page">Kerjaya</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav>
     </div>
   </header>
   <section class="career-hero" aria-labelledby="career-title"><img src="career-teacher.png" alt="Guru Muslimah tersenyum di dalam kelas"><div class="career-hero-inner"><div class="career-hero-copy"><span class="eyebrow">Kerjaya di Little Caliphs Gen-Q</span><h1 id="career-title">Bina masa depan bersama kami</h1><p>Sertai pasukan yang membantu anak-anak belajar, berkembang dan membina masa depan yang gemilang.</p></div></div></section>
   <main>
     <div class="content"><div class="section-head"><span class="eyebrow">Peluang kerjaya</span><h2>Kekosongan jawatan</h2><p>Lihat poster jawatan yang tersedia dan cara memohon.</p></div>
-      <div class="poster-card"><div class="poster-placeholder"><div><div class="placeholder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16M10 12v2h4v-2"/></svg></div><h3>Poster kekosongan jawatan</h3><p>Maklumat jawatan dan poster rasmi akan dikemas kini oleh pihak HR.</p></div></div></div>
+      <div class="poster-card"><img class="vacancy-poster" src="career-vacancy-teacher.png" alt="Poster jawatan kosong guru tadika di Little Caliphs Taipan Senawang"></div>
       <div class="apply"><a class="button" href="mailto:kerjaya@littlecaliphsgenq.my?subject=Permohonan%20Kerjaya%20Little%20Caliphs%20Gen-Q">Mohon melalui e-mel&nbsp; →</a><p class="apply-note">Sertakan jawatan yang dipohon dan resume anda.</p><a class="back-link" href="index.html#utama">← Kembali ke laman utama</a></div>
     </div>
   </main>
-  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Untuk pertanyaan kerjaya, hubungi pasukan HR.</small></div><small>© Little Caliphs Gen-Q</small></div></footer>
+  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><nav class="foot-links" aria-label="Pautan laman"><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a href="staff.html">Ruang staf</a></nav><small>© Little Caliphs Gen-Q</small></div></footer>
   <script>
     (() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
