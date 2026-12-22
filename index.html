@@ -55,7 +55,7 @@
     .package-card { min-height:225px; display:flex; flex-direction:column; align-items:flex-start }
     .package-age { width:48px; height:48px; margin-bottom:15px; display:grid; place-items:center; border-radius:15px; background:#fff4b2; color:var(--deep); font:700 20px/1 Georgia,serif }
     .package-card p { flex:1 }
-    .branch-cards { grid-template-columns:repeat(4,1fr) }
+    .branch-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
     .card { border:1px solid #dbe5f8; border-radius:18px; padding:24px; background:#fff }
     .icon { width:42px; height:42px; border-radius:13px; background:var(--mint); color:var(--green); display:grid; place-items:center; font-size:20px; margin-bottom:16px }
     .icon.genq-icon, .icon.prima-icon { width:58px; height:58px; padding:2px; background:#fff; border:1px solid #e6edf8 }
@@ -69,17 +69,17 @@
     .fees .button { white-space:nowrap }
     .branches { background:rgba(242,247,255,.78) }
     .branches-inner { max-width:1120px; margin:auto; padding:76px 24px }
-    .branch-card { background:#fff; border-radius:18px; padding:25px; border:1px solid #dbe5f8 }
-    .branch-card.senawang, .branch-card.tampin, .branch-card.bahau, .branch-card.jelebu { position:relative; isolation:isolate; overflow:hidden }
-    .branch-card.senawang::before, .branch-card.tampin::before, .branch-card.bahau::before, .branch-card.jelebu::before { content:""; position:absolute; inset:0; z-index:-1; background:center / cover no-repeat; opacity:.18 }
-    .branch-card.senawang::before { background-image:url("lc-senawang.png") }
-    .branch-card.tampin::before { background-image:url("lc-tampin.png") }
-    .branch-card.bahau::before { background-image:url("lc-bahau.jpg") }
-    .branch-card.jelebu::before { background-image:url("lc-jelebu.png") }
-    .branch-card .pin { font-size:20px }
-    .branch-card p { color:var(--muted); font-size:14px }
-    .branch-phone { margin:0 0 10px; font-size:13px; color:var(--muted) }
-    .branch-phone a { color:var(--deep); font-weight:800; white-space:nowrap }
+    .branch-card { min-width:0; overflow:hidden; display:flex; flex-direction:column; background:#fff; border-radius:22px; border:1px solid #dbe5f8; box-shadow:0 12px 30px rgba(9,39,121,.07); transition:transform .2s ease,box-shadow .2s ease }
+    .branch-card:hover { transform:translateY(-3px); box-shadow:0 18px 38px rgba(9,39,121,.13) }
+    .branch-photo { aspect-ratio:16/8.5; overflow:hidden; background:#e7effc }
+    .branch-photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease }
+    .branch-card:hover .branch-photo img { transform:scale(1.025) }
+    .branch-info { min-height:230px; padding:22px 24px 24px; display:flex; flex-direction:column; align-items:flex-start }
+    .branch-card h3 { margin:0 0 10px; color:var(--deep); font-size:21px; line-height:1.25 }
+    .branch-address { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 22px }
+    .branch-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; width:100%; margin-top:auto }
+    .branch-whatsapp { background:var(--gold); color:var(--deep); text-align:center; padding:11px 16px; font-size:13px }
+    .branch-maps { padding:8px 0 }
     .career { background:linear-gradient(90deg,rgba(9,39,121,.88),rgba(9,39,121,.68)),url("career-teacher.png") center 42% / cover no-repeat; color:#fff; border:3px solid var(--gold); border-radius:24px; padding:40px; display:flex; justify-content:space-between; align-items:center; gap:20px }
     .career h2 { color:#fff; margin:5px 0 9px }
     .career p { color:#d4e2d5; margin:0 }
@@ -91,7 +91,7 @@
     @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } .hero-inner { padding:48px 20px } }
     @media(max-width:850px) { .branch-cards { grid-template-columns:repeat(2,1fr) } }
     @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .hero { min-height:570px } .hero-inner { min-height:570px; padding:38px 16px 70px } .hero-copy { padding:28px 20px; border-radius:22px } .hero h1 { font-size:clamp(38px,10vw,54px) } .hero p { font-size:16px } .intro-skip { right:16px; bottom:16px } .quick { grid-template-columns:1fr; margin-top:-28px; padding:0 20px } main section,.branches-inner { padding:58px 20px } .cards { grid-template-columns:1fr } .branch-cards { grid-template-columns:1fr } h2 { font-size:35px } .fees { grid-template-columns:1fr; padding:27px } .career { display:block; padding:30px } .career .button { margin-top:22px } }
-    @media(prefers-reduced-motion:reduce) { .hero-copy,.intro-skip { transition:none } }
+    @media(prefers-reduced-motion:reduce) { .hero-copy,.intro-skip,.branch-card,.branch-photo img { transition:none } }
   </style>
 </head>
 <body>
@@ -114,7 +114,32 @@
   <div class="quick" aria-label="Pautan pantas"><a href="#cawangan"><b>Pendaftaran murid&nbsp; →</b><span>Pilih cawangan dan hubungi Principal</span></a><a href="#cawangan"><b>Cari cawangan&nbsp; →</b><span>Maklumat lokasi dan waktu operasi</span></a><a href="#kerjaya"><b>Sertai pasukan kami&nbsp; →</b><span>Lihat peluang kerjaya semasa</span></a></div>
   <main>
     <section id="testimoni"><div class="section-head"><span class="eyebrow">Cerita keluarga Gen-Q</span><h2>Testimoni ibu bapa</h2><p>Dengar sendiri pengalaman keluarga yang bersama Little Caliphs Gen-Q.</p></div><div class="testimonial-video-frame"><video class="testimonial-video" controls playsinline preload="metadata" aria-label="Video testimoni ibu bapa Little Caliphs Gen-Q"><source src="testimoni-tampin-github.mp4" type="video/mp4">Pelayar ini tidak dapat memainkan video.</video></div></section>
-    <div class="branches" id="cawangan"><div class="branches-inner"><div class="section-head"><span class="eyebrow">Datang berkenalan</span><h2>Cawangan kami</h2><p>Lihat alamat, hubungi Principal dan cari lokasi cawangan pilihan anda.</p></div><div class="cards branch-cards"><article class="branch-card senawang"><span class="pin">📍</span><h3>LC Senawang (Taipan)</h3><p>340, Jalan Bandar Senawang 1, Pusat Bandar Senawang, 70450 Senawang, Negeri Sembilan.</p><p class="branch-phone">WhatsApp Principal: <a href="https://wa.me/60136668434" target="_blank" rel="noopener noreferrer">013-666 8434</a></p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Senawang%2C%20340%2C%20Jalan%20Bandar%20Senawang%201%2C%20Pusat%20Bandar%20Senawang%2C%2070450%20Senawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Buka di Google Maps&nbsp; →</a></article><article class="branch-card tampin"><span class="pin">📍</span><h3>LC Tampin</h3><p>964 &amp; 965, Taman Woon, 73000 Tampin, Negeri Sembilan.</p><p class="branch-phone">WhatsApp Principal: <a href="https://wa.me/60136663499" target="_blank" rel="noopener noreferrer">013-666 3499</a></p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Tampin%2C%20964%20%26%20965%2C%20Taman%20Woon%2C%2073000%20Tampin%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Buka di Google Maps&nbsp; →</a></article><article class="branch-card bahau"><span class="pin">📍</span><h3>LC Bahau</h3><p>13-A, Jalan Kempas Utama, Pusat Perniagaan Kempas, 72100 Bahau, Negeri Sembilan.</p><p class="branch-phone">WhatsApp Principal: <a href="https://wa.me/60136667371" target="_blank" rel="noopener noreferrer">013-666 7371</a></p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Bahau%2C%2013-A%2C%20Jalan%20Kempas%20Utama%2C%20Pusat%20Perniagaan%20Kempas%2C%2072100%20Bahau%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Buka di Google Maps&nbsp; →</a></article><article class="branch-card jelebu"><span class="pin">📍</span><h3>LC Jelebu</h3><p>13-G, Jalan Teriang, Kampung Petaling, 71600 Kuala Klawang, Negeri Sembilan.</p><p class="branch-phone">WhatsApp Principal: <a href="https://wa.me/60136667384" target="_blank" rel="noopener noreferrer">013-666 7384</a></p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Jelebu%2C%2013-G%2C%20Jalan%20Teriang%2C%20Kampung%20Petaling%2C%2071600%20Kuala%20Klawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Buka di Google Maps&nbsp; →</a></article></div></div></div>
+    <div class="branches" id="cawangan"><div class="branches-inner"><div class="section-head"><span class="eyebrow">Datang berkenalan</span><h2>Cawangan kami</h2><p>Lihat alamat, hubungi Principal dan cari lokasi cawangan pilihan anda.</p></div><div class="cards branch-cards">
+<article class="branch-card senawang">
+          <div class="branch-photo"><img src="lc-senawang.png" alt="Bangunan cawangan Little Caliphs Gen-Q Senawang" loading="lazy"></div>
+          <div class="branch-info"><h3>LC Senawang (Taipan)</h3><p class="branch-address">340, Jalan Bandar Senawang 1, Pusat Bandar Senawang, 70450 Senawang, Negeri Sembilan.</p>
+            <div class="branch-actions"><a class="button branch-whatsapp" href="https://wa.me/60136668434" target="_blank" rel="noopener noreferrer">WhatsApp Principal · 013-666 8434</a><a class="text-link branch-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Senawang%2C%20340%2C%20Jalan%20Bandar%20Senawang%201%2C%20Pusat%20Bandar%20Senawang%2C%2070450%20Senawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Google Maps&nbsp; →</a></div>
+          </div>
+        </article>
+<article class="branch-card tampin">
+          <div class="branch-photo"><img src="lc-tampin.png" alt="Bangunan cawangan Little Caliphs Gen-Q Tampin" loading="lazy"></div>
+          <div class="branch-info"><h3>LC Tampin</h3><p class="branch-address">964 &amp; 965, Taman Woon, 73000 Tampin, Negeri Sembilan.</p>
+            <div class="branch-actions"><a class="button branch-whatsapp" href="https://wa.me/60136663499" target="_blank" rel="noopener noreferrer">WhatsApp Principal · 013-666 3499</a><a class="text-link branch-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Tampin%2C%20964%20%26%20965%2C%20Taman%20Woon%2C%2073000%20Tampin%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Google Maps&nbsp; →</a></div>
+          </div>
+        </article>
+<article class="branch-card bahau">
+          <div class="branch-photo"><img src="lc-bahau.jpg" alt="Bangunan cawangan Little Caliphs Gen-Q Bahau" loading="lazy"></div>
+          <div class="branch-info"><h3>LC Bahau</h3><p class="branch-address">13-A, Jalan Kempas Utama, Pusat Perniagaan Kempas, 72100 Bahau, Negeri Sembilan.</p>
+            <div class="branch-actions"><a class="button branch-whatsapp" href="https://wa.me/60136667371" target="_blank" rel="noopener noreferrer">WhatsApp Principal · 013-666 7371</a><a class="text-link branch-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Bahau%2C%2013-A%2C%20Jalan%20Kempas%20Utama%2C%20Pusat%20Perniagaan%20Kempas%2C%2072100%20Bahau%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Google Maps&nbsp; →</a></div>
+          </div>
+        </article>
+<article class="branch-card jelebu">
+          <div class="branch-photo"><img src="lc-jelebu.png" alt="Bangunan cawangan Little Caliphs Gen-Q Jelebu" loading="lazy"></div>
+          <div class="branch-info"><h3>LC Jelebu</h3><p class="branch-address">13-G, Jalan Teriang, Kampung Petaling, 71600 Kuala Klawang, Negeri Sembilan.</p>
+            <div class="branch-actions"><a class="button branch-whatsapp" href="https://wa.me/60136667384" target="_blank" rel="noopener noreferrer">WhatsApp Principal · 013-666 7384</a><a class="text-link branch-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Jelebu%2C%2013-G%2C%20Jalan%20Teriang%2C%20Kampung%20Petaling%2C%2071600%20Kuala%20Klawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer">Google Maps&nbsp; →</a></div>
+          </div>
+        </article>
+</div></div></div>
     <section id="pendaftaran"><div class="section-head"><span class="eyebrow">Langkah seterusnya</span><h2>Mulakan perjalanan anak anda</h2><p>Pilih cawangan yang sesuai dan hubungi Principal jika berminat untuk mendaftar. Maklumat yuran akan diberikan oleh Principal cawangan.</p><div class="actions" style="justify-content:center;margin-top:22px"><a class="button" href="#cawangan">Pilih cawangan &amp; WhatsApp&nbsp; →</a></div></div></section>
     <section id="kerjaya" style="padding-top:0"><div class="career"><div><span class="eyebrow" style="color:#e9c56e">Kerjaya</span><h2>Bina masa depan bersama kami</h2><p>Lihat kekosongan jawatan dan cara memohon.</p></div><a class="button" href="mailto:kerjaya@littlecaliphsgenq.my">Lihat peluang kerja&nbsp; →</a></div></section>
   </main>
