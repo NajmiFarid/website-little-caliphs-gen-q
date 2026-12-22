@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran — Little Caliphs Gen-Q</title>
+  <style>
+    :root { --ink:#101f63; --green:#12388e; --deep:#092779; --mint:#eef5ff; --gold:#ffdc00; --muted:#52618c }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif }
+    a { color:inherit; text-decoration:none }
+    .topline { background:var(--deep); color:#fff; text-align:right; padding:8px max(5vw,24px); font-size:13px }
+    header { background:rgba(255,255,255,.97); border-bottom:1px solid #edf0e8; position:sticky; top:0; z-index:2 }
+    .nav { max-width:1160px; margin:auto; padding:17px 24px; display:flex; align-items:center; gap:32px }
+    .brand { display:block; height:48px; min-width:235px; position:relative }
+    .brand-logos { position:absolute; left:0; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px; height:76px }
+    .brand-logos img { display:block; object-fit:contain }
+    .brand-logos .genq { width:74px; height:74px }
+    .brand-logos .lc { width:96px; height:64px }
+    nav { display:flex; align-items:center; justify-content:flex-end; gap:24px; width:100%; font-size:14px; font-weight:600 }
+    nav a:hover { color:var(--green) }
+    .nav-cta,.button { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font-weight:700 }
+    .nav-cta { padding:11px 18px; background:var(--gold); color:var(--deep); border:1px solid #efc900 }
+    .page-intro { padding:44px 24px 15px; text-align:center; background:linear-gradient(180deg,#f2f7ff,#fff) }
+    .eyebrow { color:var(--deep); text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:800 }
+    h1,h2 { font-family:Georgia,serif; color:var(--deep); letter-spacing:-.03em }
+    h1 { font-size:clamp(40px,5vw,56px); line-height:1.08; margin:9px 0 10px }
+    .page-intro p { max-width:650px; margin:0 auto; color:var(--muted) }
+    main { background:linear-gradient(180deg,#fff,#f2f7ff 46%,#fff 100%); padding:30px 24px 76px }
+    .content { width:min(1040px,100%); margin:auto }
+    .poster-frame { padding:12px; border:1px solid #dbe5f8; border-radius:24px; background:#fff; box-shadow:0 18px 42px rgba(9,39,121,.12) }
+    .poster-frame img { display:block; width:100%; height:auto; border-radius:15px }
+    .branches { margin-top:70px }
+    .section-head { text-align:center; margin:0 auto 30px }
+    h2 { font-size:42px; line-height:1.12; margin:9px 0 10px }
+    .section-head p { color:var(--muted); margin:0 }
+    .branch-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+    .branch-card { min-width:0; overflow:hidden; display:flex; flex-direction:column; background:#fff; border-radius:22px; border:1px solid #dbe5f8; box-shadow:0 12px 30px rgba(9,39,121,.07) }
+    .branch-photo { aspect-ratio:16/8.5; overflow:hidden; background:#e7effc }
+    .branch-photo img { display:block; width:100%; height:100%; object-fit:cover }
+    .branch-card.bahau .branch-photo img { object-position:center 78% }
+    .branch-info { padding:18px 20px 20px; display:flex; flex-direction:column; align-items:flex-start; flex:1 }
+    .branch-card h3 { margin:0 0 8px; color:var(--deep); font-size:20px; line-height:1.25 }
+    .branch-address { color:var(--muted); font-size:14px; line-height:1.55; margin:0 0 15px }
+    .branch-actions { display:flex; align-items:center; gap:10px; width:100%; margin-top:auto }
+    .branch-icon-button { width:44px; height:44px; display:grid; place-items:center; border:1px solid #dbe5f8; border-radius:14px; background:#fff; box-shadow:0 5px 14px rgba(9,39,121,.08) }
+    .branch-icon-button svg { display:block; width:27px; height:27px }
+    .branch-icon-button.maps svg { width:30px; height:30px }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+    .back-link { display:block; width:max-content; margin:38px auto 0; color:var(--deep); font-weight:700 }
+    .motion-ready [data-reveal] { opacity:0; transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1); transition-delay:var(--reveal-delay,0ms); will-change:opacity,transform }
+    .motion-ready [data-reveal="fade"] { transform:translateY(22px) }
+    .motion-ready [data-reveal="pop"] { transform:translateY(14px) scale(.96) }
+    .motion-ready [data-reveal].is-visible { opacity:1; transform:translateY(0) scale(1) }
+    footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
+    .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
+    footer small { color:#c6d5c8 }
+    @media(max-width:850px) { .nav { flex-wrap:wrap; gap:14px } nav { justify-content:flex-start; overflow:auto; gap:18px; padding:5px 0 2px } .brand { flex:1 } }
+    @media(max-width:600px) { .topline { text-align:center } .nav { padding:14px 18px } nav { font-size:13px } .nav-cta { padding:9px 13px } .page-intro { padding:35px 18px 8px } main { padding:24px 16px 56px } .poster-frame { padding:6px; border-radius:17px } .poster-frame img { border-radius:11px } .branches { margin-top:50px } .section-head { margin-bottom:22px } h2 { font-size:35px } .branch-cards { grid-template-columns:1fr } .back-link { margin-top:30px } .foot { display:block } .foot > * + * { margin-top:12px } }
+    @media(prefers-reduced-motion:reduce) { .motion-ready [data-reveal] { opacity:1; transform:none; transition:none; will-change:auto } }
+  </style>
+</head>
+<body>
+  <div class="topline"><a href="index.html#ruang-staf">Ruang Staf &nbsp;↗</a></div>
+  <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html" aria-current="page">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="index.html#hubungi">Hubungi kami</a></nav></div></header>
+  <section class="page-intro"><span class="eyebrow">Panduan untuk ibu bapa</span><h1>Mulakan pendaftaran</h1><p>Ikuti langkah mudah ini, kemudian pilih cawangan yang paling sesuai dan hubungi Principal melalui WhatsApp.</p></section>
+  <main><div class="content"><div class="poster-frame"><img src="poster-cara-mendaftar.png" alt="Cara mendaftar: pilih cawangan, semak lokasi di Google Maps dan hubungi Principal melalui WhatsApp. Cawangan tersedia: LC Senawang, LC Tampin, LC Bahau dan LC Jelebu." fetchpriority="high"></div>
+    <section class="branches" aria-labelledby="branch-title"><div class="section-head"><span class="eyebrow">Pilih lokasi pilihan anda</span><h2 id="branch-title">Cawangan kami</h2><p>Semak alamat dan lokasi, kemudian tekan ikon WhatsApp untuk memulakan pertanyaan pendaftaran.</p></div>
+      <div class="branch-cards">
+        <article class="branch-card senawang"><div class="branch-photo"><img src="lc-senawang.png" alt="Bangunan cawangan Little Caliphs Gen-Q Senawang" loading="lazy"></div><div class="branch-info"><h3>LC Senawang (Taipan)</h3><p class="branch-address">340, Jalan Bandar Senawang 1, Pusat Bandar Senawang, 70450 Senawang, Negeri Sembilan.</p><div class="branch-actions"><a class="branch-icon-button whatsapp" href="https://wa.me/60136668434" target="_blank" rel="noopener noreferrer" title="WhatsApp Principal · LC Senawang" aria-label="WhatsApp Principal untuk LC Senawang"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.5a13.1 13.1 0 0 0-11.3 19.7L3 29l7-1.8A13.3 13.3 0 1 0 16 2.5Z"/><path fill="#fff" d="M22.8 18.9c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg><span class="sr-only">WhatsApp Principal · LC Senawang</span></a><a class="branch-icon-button maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Senawang%2C%20340%2C%20Jalan%20Bandar%20Senawang%201%2C%20Pusat%20Bandar%20Senawang%2C%2070450%20Senawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer" title="Buka lokasi LC Senawang di Google Maps" aria-label="Buka lokasi LC Senawang di Google Maps"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="registration-map-senawang"><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z"/></clipPath></defs><g clip-path="url(#registration-map-senawang)"><path fill="#EA4335" d="M7 1h19v19H7z"/><path fill="#FBBC04" d="M26 1h17v22H26z"/><path fill="#34A853" d="M7 20h19v28H7z"/><path fill="#4285F4" d="M26 23h17v25H26z"/><circle cx="24" cy="18" r="7" fill="#fff"/><circle cx="24" cy="18" r="3.2" fill="#4285F4"/></g><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z" fill="none" stroke="#d7e1f3" stroke-width="1.2"/></svg><span class="sr-only">Buka lokasi LC Senawang di Google Maps</span></a></div></div></article>
+        <article class="branch-card tampin"><div class="branch-photo"><img src="lc-tampin.png" alt="Bangunan cawangan Little Caliphs Gen-Q Tampin" loading="lazy"></div><div class="branch-info"><h3>LC Tampin</h3><p class="branch-address">964 &amp; 965, Taman Woon, 73000 Tampin, Negeri Sembilan.</p><div class="branch-actions"><a class="branch-icon-button whatsapp" href="https://wa.me/60136663499" target="_blank" rel="noopener noreferrer" title="WhatsApp Principal · LC Tampin" aria-label="WhatsApp Principal untuk LC Tampin"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.5a13.1 13.1 0 0 0-11.3 19.7L3 29l7-1.8A13.3 13.3 0 1 0 16 2.5Z"/><path fill="#fff" d="M22.8 18.9c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg><span class="sr-only">WhatsApp Principal · LC Tampin</span></a><a class="branch-icon-button maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Tampin%2C%20964%20%26%20965%2C%20Taman%20Woon%2C%2073000%20Tampin%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer" title="Buka lokasi LC Tampin di Google Maps" aria-label="Buka lokasi LC Tampin di Google Maps"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="registration-map-tampin"><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z"/></clipPath></defs><g clip-path="url(#registration-map-tampin)"><path fill="#EA4335" d="M7 1h19v19H7z"/><path fill="#FBBC04" d="M26 1h17v22H26z"/><path fill="#34A853" d="M7 20h19v28H7z"/><path fill="#4285F4" d="M26 23h17v25H26z"/><circle cx="24" cy="18" r="7" fill="#fff"/><circle cx="24" cy="18" r="3.2" fill="#4285F4"/></g><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z" fill="none" stroke="#d7e1f3" stroke-width="1.2"/></svg><span class="sr-only">Buka lokasi LC Tampin di Google Maps</span></a></div></div></article>
+        <article class="branch-card bahau"><div class="branch-photo"><img src="lc-bahau.jpg" alt="Bangunan cawangan Little Caliphs Gen-Q Bahau" loading="lazy"></div><div class="branch-info"><h3>LC Bahau</h3><p class="branch-address">13-A, Jalan Kempas Utama, Pusat Perniagaan Kempas, 72100 Bahau, Negeri Sembilan.</p><div class="branch-actions"><a class="branch-icon-button whatsapp" href="https://wa.me/60136667371" target="_blank" rel="noopener noreferrer" title="WhatsApp Principal · LC Bahau" aria-label="WhatsApp Principal untuk LC Bahau"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.5a13.1 13.1 0 0 0-11.3 19.7L3 29l7-1.8A13.3 13.3 0 1 0 16 2.5Z"/><path fill="#fff" d="M22.8 18.9c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg><span class="sr-only">WhatsApp Principal · LC Bahau</span></a><a class="branch-icon-button maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Bahau%2C%2013-A%2C%20Jalan%20Kempas%20Utama%2C%20Pusat%20Perniagaan%20Kempas%2C%2072100%20Bahau%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer" title="Buka lokasi LC Bahau di Google Maps" aria-label="Buka lokasi LC Bahau di Google Maps"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="registration-map-bahau"><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z"/></clipPath></defs><g clip-path="url(#registration-map-bahau)"><path fill="#EA4335" d="M7 1h19v19H7z"/><path fill="#FBBC04" d="M26 1h17v22H26z"/><path fill="#34A853" d="M7 20h19v28H7z"/><path fill="#4285F4" d="M26 23h17v25H26z"/><circle cx="24" cy="18" r="7" fill="#fff"/><circle cx="24" cy="18" r="3.2" fill="#4285F4"/></g><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z" fill="none" stroke="#d7e1f3" stroke-width="1.2"/></svg><span class="sr-only">Buka lokasi LC Bahau di Google Maps</span></a></div></div></article>
+        <article class="branch-card jelebu"><div class="branch-photo"><img src="lc-jelebu.png" alt="Bangunan cawangan Little Caliphs Gen-Q Jelebu" loading="lazy"></div><div class="branch-info"><h3>LC Jelebu</h3><p class="branch-address">13-G, Jalan Teriang, Kampung Petaling, 71600 Kuala Klawang, Negeri Sembilan.</p><div class="branch-actions"><a class="branch-icon-button whatsapp" href="https://wa.me/60136667384" target="_blank" rel="noopener noreferrer" title="WhatsApp Principal · LC Jelebu" aria-label="WhatsApp Principal untuk LC Jelebu"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.5a13.1 13.1 0 0 0-11.3 19.7L3 29l7-1.8A13.3 13.3 0 1 0 16 2.5Z"/><path fill="#fff" d="M22.8 18.9c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg><span class="sr-only">WhatsApp Principal · LC Jelebu</span></a><a class="branch-icon-button maps" href="https://www.google.com/maps/search/?api=1&amp;query=Little%20Caliphs%20Jelebu%2C%2013-G%2C%20Jalan%20Teriang%2C%20Kampung%20Petaling%2C%2071600%20Kuala%20Klawang%2C%20Negeri%20Sembilan" target="_blank" rel="noopener noreferrer" title="Buka lokasi LC Jelebu di Google Maps" aria-label="Buka lokasi LC Jelebu di Google Maps"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="registration-map-jelebu"><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z"/></clipPath></defs><g clip-path="url(#registration-map-jelebu)"><path fill="#EA4335" d="M7 1h19v19H7z"/><path fill="#FBBC04" d="M26 1h17v22H26z"/><path fill="#34A853" d="M7 20h19v28H7z"/><path fill="#4285F4" d="M26 23h17v25H26z"/><circle cx="24" cy="18" r="7" fill="#fff"/><circle cx="24" cy="18" r="3.2" fill="#4285F4"/></g><path d="M24 2.5c-8.6 0-15.5 6.9-15.5 15.5C8.5 29.2 24 45.5 24 45.5S39.5 29.2 39.5 18C39.5 9.4 32.6 2.5 24 2.5Z" fill="none" stroke="#d7e1f3" stroke-width="1.2"/></svg><span class="sr-only">Buka lokasi LC Jelebu di Google Maps</span></a></div></div></article>
+      </div>
+    </section>
+    <a class="back-link" href="index.html#utama">← Kembali ke laman utama</a>
+  </div></main>
+  <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Hubungi kami</strong><br><small>Alamat dan maklumat rasmi cawangan di atas.</small></div><small>© Little Caliphs Gen-Q</small></div></footer>
+  <script>
+    (() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      const groups = [[".page-intro", "fade"], [".poster-frame", "pop"], [".section-head", "fade"], [".branch-card", "pop"], [".back-link", "fade"]];
+      groups.forEach(([selector, style]) => document.querySelectorAll(selector).forEach((element, index) => {
+        element.dataset.reveal = style;
+        element.style.setProperty("--reveal-delay", `${(index % 4) * 85}ms`);
+      }));
+      document.body.classList.add("motion-ready");
+      const observer = new IntersectionObserver((entries, currentObserver) => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }), { threshold:.14, rootMargin:"0px 0px -5% 0px" });
+      document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
+    })();
+  </script>
+</body>
+</html>

@@ -23,7 +23,7 @@
     .nav-cta { border-radius:999px; padding:11px 18px; background:var(--gold); color:var(--deep); border:1px solid #efc900 }
     .hero { min-height:600px; background:#f8fbff; overflow:hidden; border-bottom:7px solid var(--gold); position:relative; display:grid; place-items:center }
     .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%; background:#dceaff }
-    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(9,39,121,.25),rgba(255,255,255,.24) 48%,rgba(9,39,121,.25)),linear-gradient(180deg,rgba(9,39,121,.10),rgba(255,255,255,.12) 55%,rgba(9,39,121,.18)); pointer-events:none }
+    .hero::after { content:none }
     .hero-inner { width:100%; max-width:1160px; min-height:600px; margin:auto; padding:72px 24px; display:grid; place-items:center; position:relative; z-index:1 }
     .hero-copy { width:min(100%,820px); padding:36px 42px; text-align:center; border:1px solid rgba(255,255,255,.8); border-radius:28px; background:rgba(255,255,255,.82); box-shadow:0 18px 55px rgba(9,39,121,.16); backdrop-filter:blur(10px); transition:opacity .6s ease,transform .6s ease }
     .hero[data-intro="playing"] .hero-copy { opacity:0; visibility:hidden; transform:translateY(16px); pointer-events:none }
@@ -116,18 +116,18 @@
     <div class="nav">
       <a class="brand" href="#utama" aria-label="Little Caliphs dan Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a>
       <nav aria-label="Menu utama">
-        <a href="#utama">Utama</a><a href="#cawangan">Cawangan</a><a href="#cawangan">Pendaftaran</a><a href="#kerjaya">Kerjaya</a><a class="nav-cta" href="#hubungi">Hubungi kami</a>
+        <a href="#utama">Utama</a><a href="#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a class="nav-cta" href="#hubungi">Hubungi kami</a>
       </nav>
     </div>
   </header>
   <div class="hero" id="utama">
     <video class="hero-video" muted playsinline preload="auto" poster="hero-classroom.png" aria-hidden="true"><source src="hero-opening.mp4" type="video/mp4"></video>
     <div class="hero-inner">
-      <div class="hero-copy"><span class="eyebrow">Tadika &amp; taska Little Caliphs Gen-Q</span><h1>Permulaan kecil,<br>masa depan gemilang.</h1><p>Ruang untuk anak belajar, bermain dan membesar dengan yakin. Kenali program kami dan temui cawangan yang berdekatan.</p><div class="actions"><a class="button" href="#cawangan">Terokai pendaftaran&nbsp; →</a><a class="button outline" href="#cawangan">Kenali cawangan</a></div></div>
+      <div class="hero-copy"><span class="eyebrow">Tadika &amp; taska Little Caliphs Gen-Q</span><h1>Permulaan kecil,<br>masa depan gemilang.</h1><p>Ruang untuk anak belajar, bermain dan membesar dengan yakin. Kenali program kami dan temui cawangan yang berdekatan.</p><div class="actions"><a class="button" href="pendaftaran.html">Terokai pendaftaran&nbsp; →</a><a class="button outline" href="#cawangan">Kenali cawangan</a></div></div>
     </div>
     <button class="intro-skip" type="button" aria-label="Langkau video pembukaan dan paparkan kandungan utama">Langkau intro ↓</button>
   </div>
-  <div class="quick" aria-label="Pautan pantas"><a href="#cawangan"><b>Pendaftaran murid&nbsp; →</b><span>Pilih cawangan dan hubungi Principal</span></a><a href="#cawangan"><b>Cari cawangan&nbsp; →</b><span>Maklumat lokasi dan waktu operasi</span></a><a href="#kerjaya"><b>Sertai pasukan kami&nbsp; →</b><span>Lihat peluang kerjaya semasa</span></a></div>
+  <div class="quick" aria-label="Pautan pantas"><a href="pendaftaran.html"><b>Pendaftaran murid&nbsp; →</b><span>Lihat panduan dan pilih cawangan</span></a><a href="#cawangan"><b>Cari cawangan&nbsp; →</b><span>Maklumat lokasi dan waktu operasi</span></a><a href="kerjaya.html"><b>Sertai pasukan kami&nbsp; →</b><span>Lihat peluang kerjaya semasa</span></a></div>
   <main>
     <section id="testimoni"><div class="section-head"><span class="eyebrow">Cerita keluarga Gen-Q</span><h2>Testimoni ibu bapa</h2><p>Dengar sendiri pengalaman keluarga yang bersama Little Caliphs Gen-Q.</p></div><div class="testimonial-video-frame"><video class="testimonial-video" controls playsinline preload="metadata" aria-label="Video testimoni ibu bapa Little Caliphs Gen-Q"><source src="testimoni-tampin-github.mp4" type="video/mp4">Pelayar ini tidak dapat memainkan video.</video></div></section>
     <div class="branches" id="cawangan"><div class="branches-inner"><div class="section-head"><span class="eyebrow">Datang berkenalan</span><h2>Cawangan kami</h2><p>Lihat alamat, hubungi Principal dan cari lokasi cawangan pilihan anda.</p></div><div class="cards branch-cards">
