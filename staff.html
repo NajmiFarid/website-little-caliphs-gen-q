@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms" class="staff-protected">
+<html lang="en" class="staff-protected">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,5 +85,6 @@
     document.querySelector("[data-logout]").addEventListener("click", signOut);
     requireStaffSession().catch(() => { window.location.replace("staff-login.html?status=no-access"); });
   </script>
+  <script src="language.js"></script>
 </body>
 </html>
