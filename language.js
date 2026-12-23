@@ -9,7 +9,7 @@
     document.documentElement.lang = lang === 'en' ? 'en' : 'ms';
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(n => { let v=n.nodeValue; for(const [a,b] of Object.entries(dict)) if(v.includes(a)) v=v.split(a).join(b); n.nodeValue=v; });
+    nodes.forEach(n => { let v=n.nodeValue; for(const [a,b] of Object.entries(dict).sort((x,y)=>y[0].length-x[0].length)) if(v.includes(a)) v=v.split(a).join(b); n.nodeValue=v; });
     document.querySelectorAll('[aria-label],[title],img[alt]').forEach(el=>['aria-label','title','alt'].forEach(a=>{const v=el.getAttribute(a);if(v&&dict[v])el.setAttribute(a,dict[v]);}));
     document.querySelectorAll('input').forEach(el=>{if(el.labels) [...el.labels].forEach(l=>{if(dict[l.textContent.trim()])l.textContent=dict[l.textContent.trim()]})});
   };
