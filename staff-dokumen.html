@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" class="staff-protected">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,15 @@
   <style>
     :root { --ink:#101f63; --green:#12388e; --deep:#092779; --gold:#ffdc00; --muted:#52618c; --line:#dbe5f8 }
     * { box-sizing:border-box }
+    html.staff-protected body { visibility:hidden }
+    [data-auth-curtain] { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; visibility:visible; background:#f2f7ff; text-align:center }
+    [data-auth-curtain] > div { max-width:420px; padding:30px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 14px 40px rgba(9,39,121,.1) }
+    [data-auth-curtain] p { color:var(--muted) }
+    [data-auth-curtain] a { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--gold); font-weight:700 }
     body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif }
     a { color:inherit; text-decoration:none }
-    .topline { background:var(--deep); color:#fff; text-align:right; padding:8px max(5vw,24px); font-size:13px }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--deep); color:#fff; padding:8px max(5vw,24px); font-size:13px }
+    .logout { padding:7px 13px; border:1px solid rgba(255,255,255,.55); border-radius:999px; color:#fff; background:transparent; font:inherit; cursor:pointer }
     header { position:sticky; top:0; z-index:2; background:rgba(255,255,255,.97); border-bottom:1px solid #edf0e8 }
     .nav { max-width:1160px; margin:auto; padding:17px 24px; display:flex; align-items:center; gap:32px }
     .brand { display:block; height:48px; min-width:235px; position:relative }
@@ -31,6 +37,29 @@
     .pdf-icon { width:72px; height:82px; display:grid; place-items:center; margin-bottom:20px; border:2px solid #dce6f8; border-radius:14px; background:#fff; color:var(--deep); font-size:20px; font-weight:900; box-shadow:0 8px 20px rgba(9,39,121,.06) }
     h2 { font-size:28px; margin:0 0 8px }
     .pdf-placeholder p { max-width:470px; color:var(--muted); margin:0 }
+    .document-panel { padding:26px; border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 14px 34px rgba(9,39,121,.07) }
+    .upload-panel { margin-bottom:22px }
+    .upload-panel h2,.file-panel h2 { font:700 21px/1.25 "Avenir Next",Avenir,system-ui,sans-serif; letter-spacing:0; margin:0 0 6px }
+    .panel-copy { margin:0 0 16px; color:var(--muted); font-size:14px }
+    .dropzone { display:grid; justify-items:center; gap:7px; padding:24px 18px; border:2px dashed #b9c9e8; border-radius:16px; background:#f8fbff; text-align:center; cursor:pointer; transition:border-color .18s,background .18s }
+    .dropzone:hover,.dropzone:focus-visible,.dropzone.is-dragging { border-color:var(--deep); background:#f0f6ff; outline:none }
+    .dropzone strong { color:var(--deep) }
+    .dropzone span { color:var(--muted); font-size:13px }
+    .upload-button { min-height:42px; margin:15px 0 0; padding:9px 18px; width:auto; border-radius:999px; background:var(--gold); color:var(--deep); font:inherit; font-size:14px; line-height:1.3; font-weight:700 }
+    .upload-button:disabled,.file-action:disabled { opacity:.55; cursor:wait }
+    .upload-status { min-height:22px; margin:10px 0 0; color:var(--muted); font-size:14px }
+    .upload-status[data-kind="error"] { color:#a62737 }
+    .upload-status[data-kind="success"] { color:#17683b }
+    .file-list { display:grid; gap:10px; margin-top:16px }
+    .file-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 15px; border:1px solid #e2e9f5; border-radius:13px; background:#fff }
+    .file-meta { min-width:0 }
+    .file-name { display:block; overflow-wrap:anywhere; font-weight:700; color:var(--deep) }
+    .file-date { display:block; margin-top:2px; color:var(--muted); font-size:12px }
+    .file-actions { display:flex; align-items:center; gap:8px; flex:none }
+    .file-action { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:7px 12px; border:1px solid #cad7ef; border-radius:999px; background:#fff; color:var(--deep); font:inherit; font-size:13px; line-height:1.2; font-weight:600; cursor:pointer }
+    .file-action:hover { background:#f2f7ff }
+    .file-action--delete { color:#a62737; border-color:#edd0d5 }
+    .empty-files { margin:14px 0 0; color:var(--muted); font-size:14px }
     .back-link { display:inline-flex; margin-top:25px; color:var(--deep); font-weight:700 }
     footer { background:#071e61; color:#fff; padding:30px 24px; border-top:7px solid var(--gold) }
     .foot { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap }
@@ -40,10 +69,28 @@
   </style>
 </head>
 <body>
-  <div class="topline"><a href="staff.html">← Kembali ke Ruang Staf</a></div>
+  <div class="topline"><a href="staff.html">← Kembali ke Ruang Staf</a><button class="logout" type="button" data-logout>Log keluar</button></div>
   <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#cawangan">Cawangan</a><a href="staff.html">Ruang Staf</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav></div></header>
   <section class="page-intro"><span class="eyebrow">Rujukan dalaman teacher</span><h1 id="document-title">Dokumen Staf</h1><p id="document-summary">Maklumat rujukan akan dipaparkan di halaman ini.</p></section>
-  <main><div class="document-content"><section class="pdf-placeholder" aria-labelledby="pdf-title"><div class="pdf-icon" aria-hidden="true">PDF</div><h2 id="pdf-title">PDF belum dimuat naik</h2><p>Fail PDF untuk bahagian ini belum tersedia. Apabila fail diberikan, ia akan dipaparkan di ruang ini.</p></section><a class="back-link" href="staff.html">← Kembali ke semua kategori</a></div></main>
+  <main><div class="document-content">
+    <section class="document-panel upload-panel" id="upload-panel" hidden aria-labelledby="upload-title">
+      <h2 id="upload-title">Muat naik PDF</h2>
+      <p class="panel-copy">Seret fail PDF ke ruang ini atau pilih fail daripada komputer. Fail akan tersedia untuk staf aktif.</p>
+      <label class="dropzone" id="dropzone" tabindex="0" for="pdf-file">
+        <strong>Seret dan lepaskan PDF di sini</strong>
+        <span>atau tekan untuk pilih fail</span>
+      </label>
+      <input id="pdf-file" type="file" accept="application/pdf,.pdf" hidden>
+      <button class="upload-button" id="upload-button" type="button">Muat naik PDF</button>
+      <p class="upload-status" id="upload-status" aria-live="polite"></p>
+    </section>
+    <section class="document-panel file-panel" aria-labelledby="files-title">
+      <h2 id="files-title">Dokumen tersedia</h2>
+      <div class="file-list" id="file-list" aria-live="polite"></div>
+      <p class="empty-files" id="empty-files" hidden>Belum ada PDF untuk bahagian ini.</p>
+    </section>
+    <a class="back-link" href="staff.html">← Kembali ke semua kategori</a>
+  </div></main>
   <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Ruang rujukan teacher</small></div><small>© Little Caliphs Gen-Q · Draf reka bentuk</small></div></footer>
   <script>
     (() => {
@@ -61,6 +108,173 @@
       document.querySelector("#document-summary").textContent = summary;
       document.title = `${title} — Ruang Staf Gen-Q`;
     })();
+  </script>
+  <div data-auth-curtain><div><strong>Mengesahkan akses…</strong><p>Dokumen staf akan dibuka selepas akaun disahkan.</p></div></div>
+  <script src="supabase-config.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("[data-auth-curtain]").innerHTML = '<div><strong>Login belum boleh diuji dari pratonton fail</strong><p>Fail ini dibuka terus dari komputer. Login memerlukan laman berjalan melalui alamat web dan projek Supabase.</p><a href="staff-login.html">Ke halaman login</a></div>';
+    } else if (!window.GENQ_SUPABASE_CONFIG?.url || !window.GENQ_SUPABASE_CONFIG?.publishableKey) {
+      document.querySelector("[data-auth-curtain]").innerHTML = '<div><strong>Sambungan Supabase belum disediakan</strong><p>Dokumen staf akan dibuka selepas projek login disambungkan.</p><a href="staff-login.html">Ke halaman login</a></div>';
+    }
+  </script>
+  <script type="module">
+    import { getSupabaseClient, requireStaffSession, signOut } from "./staff-auth.js";
+    document.querySelector("[data-logout]").addEventListener("click", signOut);
+    const sections = {
+      "memo-hr": true,
+      "sop-tadika": true,
+      "polisi-syarikat": true,
+      "teacher-baharu": true,
+      "jadual-kelas": true,
+      "takwim": true
+    };
+    const section = new URLSearchParams(window.location.search).get("bahagian");
+    const bucket = "staff-documents";
+    const fileInput = document.querySelector("#pdf-file");
+    const dropzone = document.querySelector("#dropzone");
+    const uploadButton = document.querySelector("#upload-button");
+    const uploadPanel = document.querySelector("#upload-panel");
+    const uploadStatus = document.querySelector("#upload-status");
+    const fileList = document.querySelector("#file-list");
+    const emptyFiles = document.querySelector("#empty-files");
+    let client;
+    let currentUser;
+
+    function setStatus(message, kind = "info") {
+      uploadStatus.textContent = message;
+      uploadStatus.dataset.kind = kind;
+    }
+
+    function safeFilename(name) {
+      return name.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-120) || "dokumen.pdf";
+    }
+
+    async function loadFiles() {
+      fileList.replaceChildren();
+      emptyFiles.hidden = true;
+      const { data, error } = await client.storage.from(bucket).list(section, {
+        limit: 100,
+        sortBy: { column: "created_at", order: "desc" }
+      });
+      if (error) throw error;
+      const files = (data || []).filter(file => file.name && file.name !== ".emptyFolderPlaceholder");
+      emptyFiles.hidden = files.length > 0;
+      for (const file of files) {
+        const path = `${section}/${file.name}`;
+        const row = document.createElement("article");
+        row.className = "file-row";
+        const meta = document.createElement("div");
+        meta.className = "file-meta";
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = file.name.replace(/^[a-f0-9-]{36}-/i, "");
+        const date = document.createElement("span");
+        date.className = "file-date";
+        date.textContent = file.created_at ? new Date(file.created_at).toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" }) : "PDF";
+        meta.append(name, date);
+
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
+        const open = document.createElement("a");
+        open.className = "file-action";
+        open.textContent = "Buka PDF";
+        open.target = "_blank";
+        open.rel = "noopener";
+        const { data: signed, error: signedError } = await client.storage.from(bucket).createSignedUrl(path, 3600);
+        if (signedError) throw signedError;
+        open.href = signed.signedUrl;
+        actions.append(open);
+
+        if (currentUser.role === "editor") {
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "file-action file-action--delete";
+          remove.textContent = "Padam";
+          remove.addEventListener("click", async () => {
+            if (!window.confirm(`Padam PDF “${name.textContent}”?`)) return;
+            remove.disabled = true;
+            const { error: removeError } = await client.storage.from(bucket).remove([path]);
+            if (removeError) {
+              setStatus(`Tak dapat padam PDF: ${removeError.message}`, "error");
+              remove.disabled = false;
+              return;
+            }
+            setStatus("PDF telah dipadam.", "success");
+            await loadFiles();
+          });
+          actions.append(remove);
+        }
+        row.append(meta, actions);
+        fileList.append(row);
+      }
+    }
+
+    function chooseFile(file) {
+      if (!file) return;
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        setStatus("Pilih fail PDF sahaja.", "error");
+        fileInput.value = "";
+        return;
+      }
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      fileInput.files = transfer.files;
+      dropzone.querySelector("strong").textContent = file.name;
+      dropzone.querySelector("span").textContent = "Fail dipilih dan sedia untuk dimuat naik";
+      setStatus("");
+    }
+
+    fileInput.addEventListener("change", () => chooseFile(fileInput.files[0]));
+    dropzone.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); fileInput.click(); }
+    });
+    for (const eventName of ["dragenter", "dragover"]) {
+      dropzone.addEventListener(eventName, event => { event.preventDefault(); dropzone.classList.add("is-dragging"); });
+    }
+    for (const eventName of ["dragleave", "drop"]) {
+      dropzone.addEventListener(eventName, event => { event.preventDefault(); dropzone.classList.remove("is-dragging"); });
+    }
+    dropzone.addEventListener("drop", event => chooseFile(event.dataTransfer.files[0]));
+    uploadButton.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      if (!file) { setStatus("Pilih atau seret fail PDF dahulu.", "error"); return; }
+      uploadButton.disabled = true;
+      setStatus("Sedang memuat naik PDF…");
+      const path = `${section}/${crypto.randomUUID()}-${safeFilename(file.name)}`;
+      const { error } = await client.storage.from(bucket).upload(path, file, {
+        contentType: "application/pdf",
+        upsert: false
+      });
+      uploadButton.disabled = false;
+      if (error) { setStatus(`Tak dapat muat naik PDF: ${error.message}`, "error"); return; }
+      fileInput.value = "";
+      dropzone.querySelector("strong").textContent = "Seret dan lepaskan PDF di sini";
+      dropzone.querySelector("span").textContent = "atau tekan untuk pilih fail";
+      setStatus("PDF berjaya dimuat naik.", "success");
+      await loadFiles();
+    });
+
+    if (!section || !Object.hasOwn(sections, section)) {
+      document.querySelector("#document-title").textContent = "Bahagian tidak dijumpai";
+      document.querySelector("#document-summary").textContent = "Pilih kategori dokumen daripada Ruang Staf.";
+      document.querySelector("#files-title").textContent = "Kategori tidak sah";
+    } else {
+      requireStaffSession().then(async profile => {
+        currentUser = profile;
+        client = getSupabaseClient();
+        uploadPanel.hidden = profile.role !== "editor";
+        await loadFiles();
+      }).catch(error => {
+        if (error?.message) {
+          document.querySelector("#files-title").textContent = "PDF tidak dapat dimuatkan";
+          emptyFiles.hidden = false;
+          emptyFiles.textContent = error.message;
+        } else {
+          window.location.replace("staff-login.html?status=no-access");
+        }
+      });
+    }
   </script>
 </body>
 </html>

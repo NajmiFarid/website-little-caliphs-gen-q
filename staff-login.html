@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Ruang Staf — Little Caliphs Gen-Q</title>
+  <style>
+    :root { --ink:#101f63; --deep:#092779; --gold:#ffdc00; --muted:#52618c; --line:#dbe5f8 }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; display:grid; grid-template-rows:auto 1fr; color:var(--ink); background:linear-gradient(135deg,#f2f7ff,#fff 58%,#fff9d5); font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif }
+    a { color:inherit; text-decoration:none }
+    .topline { background:var(--deep); color:#fff; padding:9px max(5vw,24px); font-size:13px }
+    .topline a:hover { text-decoration:underline }
+    main { display:grid; place-items:center; padding:36px 20px }
+    .login-card { width:min(460px,100%); padding:clamp(26px,6vw,46px); border:1px solid var(--line); border-radius:26px; background:#fff; box-shadow:0 22px 60px rgba(9,39,121,.12) }
+    .brand-logos { display:flex; align-items:center; gap:10px; height:76px; margin-bottom:22px }
+    .brand-logos img { width:78px; height:72px; object-fit:contain }
+    .brand-logos img:last-child { width:104px }
+    .eyebrow { color:var(--deep); text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:800 }
+    h1 { margin:8px 0 8px; color:var(--deep); font:clamp(34px,7vw,44px)/1.08 Georgia,serif; letter-spacing:-.03em }
+    .intro { margin:0 0 25px; color:var(--muted) }
+    label { display:block; margin:17px 0 7px; font-size:14px; font-weight:700 }
+    input { width:100%; min-height:48px; padding:11px 13px; border:1px solid #cbd8ee; border-radius:11px; color:var(--ink); background:#fff; font:inherit }
+    input:focus { outline:3px solid rgba(70,145,255,.23); border-color:#468fff }
+    button { width:100%; min-height:50px; margin-top:22px; border:1px solid #efc900; border-radius:999px; color:var(--deep); background:var(--gold); font:inherit; font-weight:700; font-size:16px; cursor:pointer }
+    button:disabled { opacity:.65; cursor:wait }
+    .message { min-height:24px; margin:14px 0 0; color:#9b2635; font-size:14px }
+    .message[data-kind="info"] { color:var(--muted) }
+    .back { display:inline-flex; margin-top:12px; color:var(--deep); font-weight:700 }
+    .config-note { margin-top:23px; padding:13px 15px; border-radius:12px; background:#f2f7ff; color:var(--muted); font-size:13px }
+    @media(max-width:500px) { main { padding:22px 14px } .login-card { border-radius:21px } }
+  </style>
+</head>
+<body>
+  <div class="topline"><a href="index.html#utama">← Kembali ke laman utama</a></div>
+  <main>
+    <section class="login-card" aria-labelledby="login-title">
+      <span class="brand-logos"><img src="gen-q-logo.png" alt="Logo Gen-Q"><img src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span>
+      <span class="eyebrow">Akses dalaman</span>
+      <h1 id="login-title">Ruang Staf</h1>
+      <p class="intro">Log masuk untuk melihat memo, SOP, jadual kelas dan takwim Gen-Q.</p>
+      <form id="staff-login-form">
+        <label for="email">E-mel</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Kata laluan</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Log masuk</button>
+        <p class="message" id="login-message" aria-live="polite"></p>
+      </form>
+      <a class="back" href="index.html#utama">← Kembali ke laman utama</a>
+      <p class="config-note" id="config-note" hidden>Sambungan akaun belum disediakan. Selepas projek Supabase dibuat, IT perlu masukkan maklumat projek dan cipta akaun staf.</p>
+    </section>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("#config-note").hidden = false;
+      document.querySelector("#config-note").textContent = "Fail ini dibuka terus dari komputer. Login boleh diuji selepas laman berjalan melalui alamat web dan projek Supabase disediakan.";
+      document.querySelector("#login-message").textContent = "Login belum disambungkan.";
+      document.querySelector("#login-message").dataset.kind = "info";
+    } else if (!window.GENQ_SUPABASE_CONFIG?.url || !window.GENQ_SUPABASE_CONFIG?.publishableKey) {
+      document.querySelector("#config-note").hidden = false;
+      document.querySelector("#login-message").textContent = "Sistem login belum disambungkan.";
+      document.querySelector("#login-message").dataset.kind = "info";
+    }
+  </script>
+  <script type="module">
+    import { hasSupabaseConfig, signIn } from "./staff-auth.js";
+    const form = document.querySelector("#staff-login-form");
+    const message = document.querySelector("#login-message");
+    const submit = form.querySelector("button[type=submit]");
+    if (!hasSupabaseConfig()) {
+      document.querySelector("#config-note").hidden = false;
+      message.textContent = "Sistem login belum disambungkan.";
+      message.dataset.kind = "info";
+    }
+    if (new URLSearchParams(location.search).get("status") === "no-access") {
+      message.textContent = "Akaun ini belum diberi akses Ruang Staf. Hubungi IT/Marketing.";
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!hasSupabaseConfig()) return;
+      message.textContent = "Sedang semak akaun…";
+      message.dataset.kind = "info";
+      submit.disabled = true;
+      try {
+        await signIn(form.email.value.trim(), form.password.value);
+        const requested = new URLSearchParams(location.search).get("next");
+        const next = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "staff.html";
+        location.replace(next);
+      } catch (error) {
+        message.textContent = error.message === "Invalid login credentials" ? "E-mel atau kata laluan tak tepat." : error.message;
+        message.dataset.kind = "error";
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

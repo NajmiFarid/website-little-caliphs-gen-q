@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" class="staff-protected">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,15 @@
   <style>
     :root { --ink:#101f63; --green:#12388e; --deep:#092779; --gold:#ffdc00; --muted:#52618c; --line:#dbe5f8; --pale:#f2f7ff }
     * { box-sizing:border-box }
+    html.staff-protected body { visibility:hidden }
+    [data-auth-curtain] { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; visibility:visible; background:#f2f7ff; text-align:center }
+    [data-auth-curtain] > div { max-width:420px; padding:30px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 14px 40px rgba(9,39,121,.1) }
+    [data-auth-curtain] p { color:var(--muted) }
+    [data-auth-curtain] a { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--gold); font-weight:700 }
     body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 "Avenir Next",Avenir,system-ui,sans-serif }
     a { color:inherit; text-decoration:none }
-    .topline { background:var(--deep); color:#fff; text-align:right; padding:8px max(5vw,24px); font-size:13px }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--deep); color:#fff; padding:8px max(5vw,24px); font-size:13px }
+    .logout { padding:7px 13px; border:1px solid rgba(255,255,255,.55); border-radius:999px; color:#fff; background:transparent; font:inherit; cursor:pointer }
     header { position:sticky; top:0; z-index:2; background:rgba(255,255,255,.97); border-bottom:1px solid #edf0e8 }
     .nav { max-width:1160px; margin:auto; padding:17px 24px; display:flex; align-items:center; gap:32px }
     .brand { display:block; height:48px; min-width:235px; position:relative }
@@ -50,7 +56,7 @@
   </style>
 </head>
 <body>
-  <div class="topline"><a href="index.html#utama">← Kembali ke laman utama</a></div>
+  <div class="topline"><a href="index.html#utama">← Kembali ke laman utama</a><button class="logout" type="button" data-logout>Log keluar</button></div>
   <header><div class="nav"><a class="brand" href="index.html#utama" aria-label="Kembali ke Little Caliphs Gen-Q"><span class="brand-logos"><img class="genq" src="gen-q-logo.png" alt="Logo Gen-Q"><img class="lc" src="little-caliphs-logo.png" alt="Logo The Little Caliphs Program"></span></a><nav aria-label="Menu utama"><a href="index.html#utama">Utama</a><a href="index.html#program">Program</a><a href="index.html#cawangan">Cawangan</a><a href="pendaftaran.html">Pendaftaran</a><a href="kerjaya.html">Kerjaya</a><a href="galeri.html">Galeri</a><a class="nav-cta" href="index.html#cawangan">Hubungi kami</a></nav></div></header>
   <section class="staff-hero"><div class="staff-hero-inner"><div class="staff-hero-copy"><span class="eyebrow">Portal rujukan teacher</span><h1>Ruang Staf Gen-Q</h1><p>Tempat rujukan untuk memo, panduan kerja, jadual kelas dan takwim Little Caliphs Gen-Q.</p></div></div></section>
   <main class="staff-main"><div class="staff-content"><section aria-labelledby="directory-title"><div class="section-head"><span class="eyebrow">Rujukan dalaman</span><h2 id="directory-title">Pilih bahagian</h2><p>Semua maklumat penting teacher disusun mengikut kategori.</p></div>
@@ -65,5 +71,19 @@
   </section>
   </div></main>
   <footer><div class="foot"><div><strong>Little Caliphs Gen-Q</strong><br><small>Tadika &amp; Taska</small></div><div><strong>Ruang Staf</strong><br><small>Tempat rujukan dalaman teacher</small></div><small>© Little Caliphs Gen-Q · Draf reka bentuk</small></div></footer>
+  <div data-auth-curtain><div><strong>Mengesahkan akses…</strong><p>Ruang Staf akan dibuka selepas akaun disahkan.</p></div></div>
+  <script src="supabase-config.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("[data-auth-curtain]").innerHTML = '<div><strong>Login belum boleh diuji dari pratonton fail</strong><p>Fail ini dibuka terus dari komputer. Login memerlukan laman berjalan melalui alamat web dan projek Supabase.</p><a href="staff-login.html">Ke halaman login</a></div>';
+    } else if (!window.GENQ_SUPABASE_CONFIG?.url || !window.GENQ_SUPABASE_CONFIG?.publishableKey) {
+      document.querySelector("[data-auth-curtain]").innerHTML = '<div><strong>Sambungan Supabase belum disediakan</strong><p>Ruang Staf akan dibuka selepas projek login disambungkan.</p><a href="staff-login.html">Ke halaman login</a></div>';
+    }
+  </script>
+  <script type="module">
+    import { requireStaffSession, signOut } from "./staff-auth.js";
+    document.querySelector("[data-logout]").addEventListener("click", signOut);
+    requireStaffSession().catch(() => { window.location.replace("staff-login.html?status=no-access"); });
+  </script>
 </body>
 </html>
